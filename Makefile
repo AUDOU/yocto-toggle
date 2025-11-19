@@ -7,7 +7,7 @@ CC ?= gcc
 CFLAGS += $(shell pkg-config --cflags libgpiod)
 LDLIBS += $(shell pkg-config --libs libgpiod)
 
-
+# Nom du binaire et fichier source
 TARGET = esme-gpio-toggle
 SRC = esme-gpio-toggle.c
 
@@ -17,7 +17,7 @@ INSTALL_DIR ?= ./.install
 # Cible par défaut : construction du programme
 all: $(TARGET)
 
-# Compilation implicite (Make utilise CC et CFLAGS)
+# Compilation implicite
 $(TARGET): $(SRC)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
 
@@ -25,9 +25,12 @@ $(TARGET): $(SRC)
 install: $(TARGET)
 	@mkdir -p $(INSTALL_DIR)/usr/bin
 	cp $(TARGET) $(INSTALL_DIR)/usr/bin/
+	@mkdir -p $(INSTALL_DIR)/etc/init.d
+	install -m 0755 esme-gpio26-toggle $(INSTALL_DIR)/etc/init.d/esme-gpio26-toggle
 
 # Nettoyage
 clean:
 	rm -f $(TARGET) *.o
 
 .PHONY: all install clean
+
